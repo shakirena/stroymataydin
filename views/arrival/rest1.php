@@ -28,7 +28,7 @@ $this->title = 'Arrivals';
         // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'client-modal',
-            'tabindex' => true,
+            'tabindex' => false,
         ],
 
         //'size' => 'modal-sm',
@@ -243,7 +243,7 @@ $this->title = 'Arrivals';
         // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'history-modal',
-            'tabindex' => true,
+            'tabindex' => false,
 
         ],
 

@@ -22,7 +22,7 @@ use yii\bootstrap\Modal;
         // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'modal',
-            'tabindex' => true,
+            'tabindex' => false,
         ],
 
         'size' => '300px',
@@ -44,7 +44,7 @@ use yii\bootstrap\Modal;
             // 'header' => '<h4>Find device</h4>',
             'options' => [
                 'id' => 'info',
-                'tabindex' => true,
+                'tabindex' => false,
             ],
 
             'size' => '300px',

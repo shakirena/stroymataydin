@@ -54,7 +54,7 @@ else $role5=0;
        // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'kartik-modal',
-            'tabindex' => true,
+            'tabindex' => false,
         ],
 
         'size' => 'modal-sm',

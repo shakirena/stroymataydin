@@ -23,7 +23,7 @@ use app\models\Kassa;
         // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'info',
-            'tabindex' => true,
+            'tabindex' => false,
 				
         ],
 
@@ -40,7 +40,7 @@ use app\models\Kassa;
         // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'modal',
-            'tabindex' => true,
+            'tabindex' => false,
 			'class'=>'rena_dialog'
         ],
 

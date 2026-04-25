@@ -80,7 +80,7 @@ use app\models\TypeProduct;
         // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'sell-modal',
-            'tabindex' => true,
+            'tabindex' => false,
           //  'style' => 'width:1200px'
 
         ],

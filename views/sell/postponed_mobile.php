@@ -38,7 +38,7 @@ $this->title = 'Arrivals';
         // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'postponed-modal',
-            'tabindex' => true,
+            'tabindex' => false,
 
 
         ],
