@@ -1,0 +1,49 @@
+<?php
+
+use yii\helpers\Html;
+//use yii\grid\GridView;
+use yii\bootstrap\Modal;
+use yii\helpers\Url;
+use yii\widgets\Pjax;
+use yii\helpers\ArrayHelper;
+use kartik\date\DatePicker;
+use kartik\dateRange\DateRangePicker;
+use kartik\grid\GridView;
+use app\models\Contractor;
+use app\models\TypeProduct;
+use app\models\Store;
+use kartik\select2\Select2;
+/* @var $this yii\web\View */
+/* @var $searchModel app\models\ArrivalSearch */
+/* @var $dataProvider yii\data\ActiveDataProvider */
+
+$this->title = 'Arrivals';
+//$this->params['breadcrumbs'][] = $this->title;
+
+?>
+<div class="arrival-index">
+
+    <?php $typeList = ArrayHelper::map(TypeProduct::find()->all(), 'id', 'name'); ?>
+    <?php $storeList = ArrayHelper::map(Store::find()->all(), 'id', 'name'); ?>
+    <?php $contractorList = ArrayHelper::map(Contractor::find()->andWhere("id>1")->all(), 'id', 'name'); ?>
+  <!--  <?php Pjax::begin(); ?>-->
+
+    <?= GridView::widget([
+        'dataProvider' => $dataProvider,
+
+        'filterModel' => $searchModel,
+        //'pjax'=>true,
+        'striped'=>true,
+        'hover'=>true,
+        'showFooter' => true,
+        'tableOptions' => [
+
+            'class' => 'table-rena table-rena2',
+            'style' => 'font-size:9pt'
+
+        ],
+     
+       
+    ]); ?>
+    <!-- <?php Pjax::end(); ?>-->
+  </div>
