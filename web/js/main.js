@@ -2,6 +2,17 @@
  * Created by Администратор on 09.08.2016.
  */
 
+// Fix Select2 dropdowns inside Bootstrap modals: dropdown must be parented to the modal
+// so it appears above the modal backdrop instead of behind it.
+$(document).on('shown.bs.modal', '.modal', function () {
+    var $modal = $(this);
+    $modal.find('.select2-hidden-accessible').each(function () {
+        $(this).select2({
+            dropdownParent: $modal
+        });
+    });
+});
+
 
 $("#kartik-modal").on('hidden.bs.modal',function(){
     window.location.replace("index")
