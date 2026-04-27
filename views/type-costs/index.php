@@ -27,7 +27,7 @@ use yii\bootstrap\Modal;
         'size' => 'modal-sm',
 		  'options' => [
           
-            'tabindex' => false,
+            'tabindex' => '-1',
 
         ],
 

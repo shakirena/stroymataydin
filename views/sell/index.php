@@ -83,7 +83,7 @@ else $role=1;
         // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'sell-modal',
-            'tabindex' => false,
+            'tabindex' => '-1',
 
         ],
 
@@ -98,7 +98,7 @@ else $role=1;
         // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'chek',
-            'tabindex' => false,
+            'tabindex' => '-1',
 			'class'=>'rena_dialog'
 
         ],
@@ -115,7 +115,7 @@ else $role=1;
         // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'client-modal',
-            'tabindex' => false,
+            'tabindex' => '-1',
         ],
 
         'size' => 'modal-lg',
@@ -142,7 +142,7 @@ else $role=1;
         // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'dclient-modal',
-            'tabindex' => false,
+            'tabindex' => '-1',
         ],
 
         'size' => 'modal-lg',
@@ -157,7 +157,7 @@ else $role=1;
         // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'return-modal',
-            'tabindex' => false,
+            'tabindex' => '-1',
         ],
 
         'size' => 'modal-lg',
@@ -172,7 +172,7 @@ else $role=1;
         // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'postponed-modal',
-            'tabindex' => false,
+            'tabindex' => '-1',
 
 
         ],

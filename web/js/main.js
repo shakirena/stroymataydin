@@ -2,16 +2,20 @@
  * Created by Администратор on 09.08.2016.
  */
 
-// Fix Select2 dropdowns inside Bootstrap modals: dropdown must be parented to the modal
-// so it appears above the modal backdrop instead of behind it.
-$(document).on('shown.bs.modal', '.modal', function () {
-    var $modal = $(this);
-    $modal.find('.select2-hidden-accessible').each(function () {
-        $(this).select2({
-            dropdownParent: $modal
-        });
-    });
-});
+// Bootstrap 3 Modal + Select2 fix: enforceFocus steals focus from Select2 search input.
+// Patch enforceFocus to whitelist .select2-container so typing in Select2 works inside modals.
+$.fn.modal.Constructor.prototype.enforceFocus = function () {
+    $(document)
+        .off('focusin.bs.modal')
+        .on('focusin.bs.modal', $.proxy(function (e) {
+            if (document !== e.target &&
+                this.$element[0] !== e.target &&
+                !this.$element.has(e.target).length &&
+                !$(e.target).closest('.select2-container').length) {
+                this.$element.trigger('focus');
+            }
+        }, this));
+};
 
 
 $("#kartik-modal").on('hidden.bs.modal',function(){

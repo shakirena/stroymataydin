@@ -48,7 +48,7 @@ else $role3=1;
        // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'kartik-modal',
-            'tabindex' => false,
+            'tabindex' => '-1',
         ],
 
         'size' => 'modal-lg',
@@ -77,7 +77,7 @@ else $role3=1;
         // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'chek',
-            'tabindex' => false,
+            'tabindex' => '-1',
 			'class'=>'rena_dialog'
 
         ],

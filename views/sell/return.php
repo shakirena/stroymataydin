@@ -24,7 +24,7 @@ use kartik\select2\Select2;
         // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'select',
-            'tabindex' => false,
+            'tabindex' => '-1',
         ],
 
         'size' => '300px',

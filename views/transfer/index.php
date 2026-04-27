@@ -40,7 +40,7 @@ $this->title = 'Transfers';
         'size' => 'modal-lg',
 		'options' => [
            
-            'tabindex' => false,
+            'tabindex' => '-1',
 
         ],
     ]);

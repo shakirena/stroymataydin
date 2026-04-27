@@ -28,7 +28,7 @@ $this->title = 'Products';
         'size' => 'modal-sm',
 		  'options' => [
           
-            'tabindex' => false,
+            'tabindex' => '-1',
 
         ],
 

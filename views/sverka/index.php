@@ -24,7 +24,7 @@ $this->title = 'Sverkas';
         // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'sverka-modal',
-            'tabindex' => false,
+            'tabindex' => '-1',
 
         ],
  'size' => 'modal-lg',

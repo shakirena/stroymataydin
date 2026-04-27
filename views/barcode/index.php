@@ -40,7 +40,7 @@ $this->title = 'Barcodes';
         // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'kartik-modal',
-             'tabindex' => false,
+             'tabindex' => '-1',
         ],
 
         'size' => 'modal-lg',
