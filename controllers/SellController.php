@@ -1114,12 +1114,14 @@ public function actionCancel($number){
 			}
 			
 	
-	// Delete only the original sale debt record (debt >= 0), never payment records (debt < 0)
-	Dclient::deleteAll('number = :num AND (debt >= 0 OR debt IS NULL)', [':num' => $number]);
-
-	Discount::deleteAll(['number' => $number]);
-	Costs::deleteAll(['fid' => $number, 'id_type' => 3]);
-	Costs::deleteAll(['fid' => $number, 'id_type' => 4]);
+	if ($number) {
+		// Delete only the original sale debt record (debt >= 0), never payment records (debt < 0).
+		// Guard on $number prevents WHERE number IS NULL which would wipe all payment records.
+		Dclient::deleteAll('number = :num AND number IS NOT NULL AND debt >= 0', [':num' => $number]);
+		Discount::deleteAll('number = :num AND number IS NOT NULL', [':num' => $number]);
+		Costs::deleteAll('fid = :num AND id_type = 3', [':num' => $number]);
+		Costs::deleteAll('fid = :num AND id_type = 4', [':num' => $number]);
+	}
 
 }
   public function actionReceived($money,$postponed,$date,$rate,$store,$user,$discount,$kassa,$virtual)

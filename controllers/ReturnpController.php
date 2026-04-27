@@ -285,8 +285,11 @@ if ($money>0) {
 			}
 			
 	
-		$barcode=new Dclient();
-	$barcode->deleteAll(['number' => $row->number]);
+		// Use $number (the action parameter), never $row->number (could be stale/null after delete).
+		// Guard: never execute with null to prevent WHERE number IS NULL wiping all payment records.
+		if ($number) {
+			Dclient::deleteAll('number = :num AND number IS NOT NULL', [':num' => $number]);
+		}
 
 }
 }
