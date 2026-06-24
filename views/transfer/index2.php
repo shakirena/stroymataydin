@@ -38,7 +38,7 @@ use kartik\select2\Select2;
         'size' => 'modal-lg',
 		'options' => [
            
-            'tabindex' => true,
+            'tabindex' => '-1',
 
         ],
     ]);

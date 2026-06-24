@@ -39,6 +39,7 @@ class Users extends \yii\db\ActiveRecord implements IdentityInterface
         return [
             [['fio', 'login', 'id_role','id_store'], 'required'],
             [['id_role','id_store'], 'integer'],
+            [['is_superadmin'], 'integer'],
             [['salary'], 'number'],
             [['telephone', 'login'], 'string', 'max' => 50],
             [[ 'password'],'string','min'=>5 ],
@@ -61,7 +62,8 @@ class Users extends \yii\db\ActiveRecord implements IdentityInterface
             'password' => 'Şifrə',
             'id_role' => 'Vəzifə',
             'salary' => 'Salary',
-            'id_store'=>'Filial'
+            'id_store'=>'Filial',
+            'is_superadmin' => 'Superadmin',
         ];
     }
 

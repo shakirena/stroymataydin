@@ -28,7 +28,7 @@ use app\models\Store;
         // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'current',
-            //'tabindex' => true,
+            //'tabindex' => '-1',
         ],
 
         'size' => "250px",

@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 use yii\helpers\Url;
 use kartik\date\DatePicker;
+use app\components\FinancialHelper;
 use yii\helpers\ArrayHelper;
 use kartik\grid\GridView;
 use app\models\Contractor;
@@ -22,7 +23,7 @@ use yii\bootstrap\Modal;
         // 'header' => '<h4>Find device</h4>',
         'options' => [
             'id' => 'modal',
-            'tabindex' => true,
+            'tabindex' => '-1',
         ],
 
         'size' => '300px',
@@ -44,7 +45,7 @@ use yii\bootstrap\Modal;
             // 'header' => '<h4>Find device</h4>',
             'options' => [
                 'id' => 'info',
-                'tabindex' => true,
+                'tabindex' => '-1',
             ],
 
             'size' => '300px',
@@ -104,9 +105,9 @@ use yii\bootstrap\Modal;
             [
                 'attribute' => 'debt',
 				  'value' => function($model){
-								return round($model['debt'],2);
+								return FinancialHelper::applyCoefficient(round($model['debt'],2));
 				},
-                 'footer' =>  round($searchModel->getSumDebt($dataProvider->query),2),
+                 'footer' => FinancialHelper::applyCoefficient(round($searchModel->getSumDebt($dataProvider->query),2)),
                 'contentOptions' =>  function ($dataProvider, $key, $index, $grid) {
                     return ['id' => $dataProvider['id'],
                         'value' => Url::to(['finance/contr', 'number' =>$dataProvider['number'] ]),

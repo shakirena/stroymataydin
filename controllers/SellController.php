@@ -1114,15 +1114,14 @@ public function actionCancel($number){
 			}
 			
 	
-	$barcode=new Dclient();
-	$barcode->deleteAll(['number' => $number]);
-	
-	$barcode=new Discount();
-	$barcode->deleteAll(['number' => $number]);
-	$barcode=new Costs();
-	$barcode->deleteAll(['fid' => $number,'id_type' => 3]);
-	$barcode=new Costs();
-	$barcode->deleteAll(['fid' => $number,'id_type' => 4]);
+	if ($number) {
+		// Delete only the original sale debt record (debt >= 0), never payment records (debt < 0).
+		// Guard on $number prevents WHERE number IS NULL which would wipe all payment records.
+		Dclient::deleteAll('number = :num AND number IS NOT NULL AND debt >= 0', [':num' => $number]);
+		Discount::deleteAll('number = :num AND number IS NOT NULL', [':num' => $number]);
+		Costs::deleteAll('fid = :num AND id_type = 3', [':num' => $number]);
+		Costs::deleteAll('fid = :num AND id_type = 4', [':num' => $number]);
+	}
 
 }
   public function actionReceived($money,$postponed,$date,$rate,$store,$user,$discount,$kassa,$virtual)
@@ -1785,32 +1784,36 @@ public function actionCancel($number){
         ]);
     }
 public function actionReceivedDebt($id,$sum,$note,$date,$kassa){
- $sum2=$sum;
- $dclient=Dclient::find()->where(["id_client" =>$id])->one();
- $sell=Sell::find()->where(['number'=>$dclient->number])->one()->id_user;         
-			
-      	$dclient=new Dclient();
-		$dclient->debt=-$sum;
-          
-            $dclient->id_client=$id;
-			$dclient->note=$note;
-            $dclient->datetime=$date.date(" H:i:s");
-            $dclient->save();
-		  
-			
-			
-			$cost = new Costs();
-			$cost->id_kassa = $kassa;
-			$cost->sum = $sum;
-			$cost->fid = $dclient->id;
-			$cost->id_type = 1;
-			$cost->note = $note;
-			$cost->id_user = Yii::$app->user->identity->id_user;
-			$cost->datetime=date("Y-m-d H:i:s");
-			$cost->save();
-			
-			return $dclient->id;
+        $transaction = Yii::$app->db->beginTransaction();
+        try {
+            $dclient = new Dclient();
+            $dclient->debt = -$sum;
+            $dclient->id_client = $id;
+            $dclient->note = $note;
+            $dclient->datetime = $date . date(" H:i:s");
+            if (!$dclient->save()) {
+                throw new \Exception('Dclient save failed: ' . json_encode($dclient->errors));
+            }
 
+            $cost = new Costs();
+            $cost->id_kassa = $kassa;
+            $cost->sum = $sum;
+            $cost->fid = $dclient->id;
+            $cost->id_type = 1;
+            $cost->note = $note;
+            $cost->id_user = Yii::$app->user->identity->id_user;
+            $cost->datetime = date("Y-m-d H:i:s");
+            if (!$cost->save()) {
+                throw new \Exception('Cost save failed: ' . json_encode($cost->errors));
+            }
+
+            $transaction->commit();
+            return $dclient->id;
+        } catch (\Exception $e) {
+            $transaction->rollBack();
+            Yii::error('actionReceivedDebt failed for client ' . $id . ': ' . $e->getMessage());
+            return 0;
+        }
     }
     public function actionInfoClient()
     {

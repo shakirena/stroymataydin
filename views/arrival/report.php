@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 //use yii\grid\GridView;
 use yii\bootstrap\Modal;
+use app\components\FinancialHelper;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
 use yii\helpers\ArrayHelper;
@@ -149,7 +150,7 @@ $this->title = 'Arrivals';
                 'attribute' =>  'price',
                 'label' =>'Qiyməti',
                 'format'=>'raw',
-                'value' => 'price',
+                'value' => function($model) { return FinancialHelper::applyCoefficient($model->price); },
                 'width' =>'100px',
 
                 'hAlign' => 'right',
@@ -157,41 +158,40 @@ $this->title = 'Arrivals';
             ],
             [
                 'attribute' => 'sum',
-                'value' =>'sum',
+                'value' => function($model) { return FinancialHelper::applyCoefficient($model->sum); },
                 'width' =>'100px',
                 'encodeLabel' => false,
                 'pageSummary' => true,
                 'hAlign' => 'right',
-                'footer' =>round( $searchModel->getSumArrival($dataProvider->query,'sum'),2)
+                'footer' => FinancialHelper::applyCoefficient(round($searchModel->getSumArrival($dataProvider->query,'sum'),2))
             ],
 			[
                 'label' =>  'Topdan sat. <br> (azn) ',
                 'format'=>'raw',
-                'value' => 'trade_price',
+                'value' => function($model) { return FinancialHelper::applyCoefficient($model->trade_price); },
                 'width' =>'30px',
                 'encodeLabel' => false,
-                //  'footer' => round($searchModel->getSumRest($dataProvider->query,"sum"),2)
 
             ],
             [
                 'attribute' =>  'pricesell ',
                 'label' =>'Satış <br> qiyməti',
                 'format'=>'raw',
-                'value' => 'pricesell',
+                'value' => function($model) { return FinancialHelper::applyCoefficient($model->pricesell); },
                 'width' =>'100px',
-              
+
 				'encodeLabel' => false,
                 'pageSummary' => true,
                 'hAlign' => 'right',
             ],
            [
                 'label' => 'Cəmi<br>satış qiym.',
-                'value' =>'sumUsd',
+                'value' => function($model) { return FinancialHelper::applyCoefficient($model->sumUsd); },
                 'width' =>'100px',
                 'encodeLabel' => false,
                 'pageSummary' => true,
                 'hAlign' => 'right',
-                'footer' => $searchModel->getSumArrival($dataProvider->query,'pricesell')
+                'footer' => FinancialHelper::applyCoefficient($searchModel->getSumArrival($dataProvider->query,'pricesell'))
             ],
 			
 

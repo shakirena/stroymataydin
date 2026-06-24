@@ -22,7 +22,7 @@ use app\models\Kassa;
         'size' => 'modal-sm',
         'options' => [
             'id' => 'object-create',
-            'tabindex' => true,
+            'tabindex' => '-1',
         ],
     ]);
 

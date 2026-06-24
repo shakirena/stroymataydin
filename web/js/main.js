@@ -2,6 +2,21 @@
  * Created by Администратор on 09.08.2016.
  */
 
+// Bootstrap 3 Modal + Select2 fix: enforceFocus steals focus from Select2 search input.
+// Patch enforceFocus to whitelist .select2-container so typing in Select2 works inside modals.
+$.fn.modal.Constructor.prototype.enforceFocus = function () {
+    $(document)
+        .off('focusin.bs.modal')
+        .on('focusin.bs.modal', $.proxy(function (e) {
+            if (document !== e.target &&
+                this.$element[0] !== e.target &&
+                !this.$element.has(e.target).length &&
+                !$(e.target).closest('.select2-container').length) {
+                this.$element.trigger('focus');
+            }
+        }, this));
+};
+
 
 $("#kartik-modal").on('hidden.bs.modal',function(){
     window.location.replace("index")
