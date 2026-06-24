@@ -3,6 +3,7 @@ set_time_limit(0);
 use yii\helpers\Html;
 //use yii\grid\GridView;
 use yii\bootstrap\Modal;
+use app\components\FinancialHelper;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
 use yii\helpers\ArrayHelper;
@@ -129,54 +130,43 @@ $this->title = 'Arrivals';
             [
                 'attribute' =>  'price ',
                 'format'=>'raw',
-                'value' => 'priceRest',
+                'value' => function($model) { return FinancialHelper::applyCoefficient($model->priceRest); },
                 'width' =>'30px',
                 'label' => 'Gəliş qiym.<br> (azn)',
                 'encodeLabel' => false,
-                //'footer' => round($searchModel->getSumRest($dataProvider->query,"sum"),2)
-
             ],
 
             [
-              //  'attribute' =>  'sum',
                 'format'=>'raw',
-
-                'value' => 'priceSum',
-   
+                'value' => function($model) { return FinancialHelper::applyCoefficient($model->priceSum); },
                 'width' =>'30px',
                 'label' => 'Gəliş qiym. <br>cəmi (azn)',
                  'encodeLabel' => false,
-                'footer' => round($searchModel->getSumRest($dataProvider->query,"sum", $type),2)
-
+                'footer' => FinancialHelper::applyCoefficient(round($searchModel->getSumRest($dataProvider->query,"sum", $type),2))
             ],
-			
+
             [
                 'label' =>  'Satış qiym. <br> (azn) ',
                 'format'=>'raw',
-                'value' => 'priceSell',
+                'value' => function($model) { return FinancialHelper::applyCoefficient($model->priceSell); },
                 'width' =>'30px',
                 'encodeLabel' => false,
-                //  'footer' => round($searchModel->getSumRest($dataProvider->query,"sum"),2)
-
             ],
 			 [
                 'label' =>  'Topdan sat. <br> (azn) ',
                 'format'=>'raw',
-                'value' => 'priceOpt',
+                'value' => function($model) { return FinancialHelper::applyCoefficient($model->priceOpt); },
                 'width' =>'30px',
                 'encodeLabel' => false,
-                //  'footer' => round($searchModel->getSumRest($dataProvider->query,"sum"),2)
-
             ],
-			
+
 			 [
                 'label' =>  'Satış qiym.  <br> cəmi (azn) ',
                 'format'=>'raw',
-                'value' => 'priceSellSum',
+                'value' => function($model) { return FinancialHelper::applyCoefficient($model->priceSellSum); },
                 'width' =>'30px',
                 'encodeLabel' => false,
-                 'footer' => round($searchModel->getSumRest($dataProvider->query,"pricesell", $type),2)
-
+                 'footer' => FinancialHelper::applyCoefficient(round($searchModel->getSumRest($dataProvider->query,"pricesell", $type),2))
             ],
 			  [   'attribute' => 'id_contr',
 

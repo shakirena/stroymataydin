@@ -2,6 +2,7 @@
 use yii\bootstrap\Modal;
 use yii\helpers\Html;
 use kartik\grid\GridView;
+use app\components\FinancialHelper;
 use yii\helpers\ArrayHelper;
 use app\models\Client;
 use kartik\date\DatePicker;
@@ -96,9 +97,9 @@ use app\models\Kassa;
                 'label'=>'Qalıq <br> Borc',
                 'encodeLabel' => false,
                 'value' => function($model){
-								return round($model['debt'],2);
+								return FinancialHelper::applyCoefficient(round($model['debt'],2));
 				},
-				 'footer' =>  round($searchModel->getSumDebt($dataProvider->query),2),
+				 'footer' => FinancialHelper::applyCoefficient(round($searchModel->getSumDebt($dataProvider->query),2)),
 
             ],
             

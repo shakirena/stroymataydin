@@ -3,6 +3,7 @@
 use yii\helpers\Html;
 //use yii\grid\GridView;
 use yii\bootstrap\Modal;
+use app\components\FinancialHelper;
 use yii\helpers\Url;
 use yii\widgets\Pjax;
 use yii\helpers\ArrayHelper;
@@ -193,7 +194,7 @@ $this->title = 'Arrivals';
                 'attribute' =>  'price',
                 'label' => 'Satış <br> qiyməti',
                 'format'=>'raw',
-                'value' => 'price',
+                'value' => function($model) { return FinancialHelper::applyCoefficient($model->price); },
                 'width' =>'100px',
                 'encodeLabel' => false,
 
@@ -201,10 +202,10 @@ $this->title = 'Arrivals';
             ],
             [
                 'attribute' => 'sum',
-                'value' =>'sum',
+                'value' => function($model) { return FinancialHelper::applyCoefficient($model->sum); },
                 'width' =>'100px',
                 'hAlign' => 'right',
-                'footer' =>  round($searchModel->getSumArrival($dataProvider->query,'sum'),2)
+                'footer' => FinancialHelper::applyCoefficient(round($searchModel->getSumArrival($dataProvider->query,'sum'),2))
             ],
         /*    [
                 'attribute' =>  'usd',
@@ -230,11 +231,11 @@ $this->title = 'Arrivals';
             [
                 'attribute' => 'earnings',
                 'label'=>'Mənfəət',
-                //'value' =>'sum',
+                'value' => function($model) { return FinancialHelper::applyCoefficient($model->earnings); },
                 'width' =>'100px',
                 'hAlign' => 'right',
 				'filter'=>false,
-                'footer' => round($searchModel->getSumArrival($dataProvider->query,'earnings'),2)
+                'footer' => FinancialHelper::applyCoefficient(round($searchModel->getSumArrival($dataProvider->query,'earnings'),2))
             ],
 			
            
