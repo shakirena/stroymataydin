@@ -61,4 +61,9 @@
 ---
 
 ## ✅ QA
-*(заполняет qa-lead)*
+*(заполнил qa-lead 2026-06-24)*
+
+**Unit tests:** 8 passed (4 new: FinancialHelperTest)
+**Coverage (new files):** FinancialHelper.php — 4 test methods, all branches covered
+**TC doc:** docs/test-cases/feature-5-financial-coefficient.md (7 TCs)
+**Verdict:** qa:passed ✅
